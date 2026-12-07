@@ -11,7 +11,7 @@ integrations.
 CarbonTeq publishes the fork as `carbonteq-trackio` while preserving the
 `trackio` import package and `trackio` console command. The current published
 fork release is `0.31.5.post13`, derived from upstream Trackio `0.31.5`; the
-working candidate is `0.31.5.post14.dev35`.
+working candidate is `0.31.5.post14.dev36`.
 Post-release numbers advance when CarbonTeq publishes additional fork changes
 without moving the upstream base.
 
@@ -19,6 +19,19 @@ Framework packages must depend on `carbonteq-trackio`, not the upstream-owned
 `trackio` distribution and not a transitive Git URL. Self-deployed Trackio
 Spaces use the same CarbonTeq distribution identity so the deployed runtime
 retains the fork's storage, trace, and query behavior.
+
+## Dependency bounds for vLLM v0.35 consumers (`0.31.5.post14.dev36`)
+
+`0.31.5.post14.dev36` is dev35 (`83663d4a`) with two dependency bounds raised
+to upstream's: `huggingface-hub<3` (was `<2`) and `pillow<14` (was `<13`).
+Posttrain 0.5.0 installs Trackio beside the CarbonTeq vLLM v0.35 fork, which
+requires `huggingface-hub>=2` and `pillow>=13`. No code changes and no schema
+migration. Unit and integration tests pass with huggingface-hub 2.6.0 and
+pillow 13.0.0 (542 passed); the two failures are environmental and also fail
+on dev35: `test_gpu_hardware` needs the `gpu` extra and a GPU, and
+`test_sqlite_storage_runs_doris_sql_with_the_provided_functions` expects a
+`QUANTILE` SQLite function. The `mcp` extra keeps `mcp<2`; Posttrain does not
+install it.
 
 ## Bounded run reads for Observatory (`0.31.5.post14.dev35`)
 
