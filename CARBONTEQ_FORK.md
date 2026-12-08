@@ -11,7 +11,8 @@ integrations.
 CarbonTeq publishes the fork as `carbonteq-trackio` while preserving the
 `trackio` import package and `trackio` console command. The current published
 fork release is `0.31.5.post13`, derived from upstream Trackio `0.31.5`; the
-working candidate is `0.31.5.post14.dev36`.
+latest development release is `0.31.5.post14.dev36` (tag
+`carbonteq-v0.31.5.post14.dev36`).
 Post-release numbers advance when CarbonTeq publishes additional fork changes
 without moving the upstream base.
 
